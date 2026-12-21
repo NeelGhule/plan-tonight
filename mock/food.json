@@ -1,0 +1,52 @@
+{
+  "_note": "MOCK DATA. Fictional restaurants near Jhalwa, Prayagraj (IIIT Allahabad). Prices and fees are illustrative, not real Swiggy data.",
+  "platformFee": 13,
+  "gstPct": 5,
+  "restaurants": [
+    {
+      "id": "fd-r1", "name": "Hostel Gate Maggi Point", "area": "Jhalwa", "etaMinutes": 28, "deliveryFee": 30, "open": true,
+      "menu": [
+        { "menuItemId": "fd-r1-1", "name": "Egg Maggi", "price": 139, "isVeg": false, "tags": ["egg maggi", "maggi", "egg noodles"] },
+        { "menuItemId": "fd-r1-2", "name": "Masala Maggi", "price": 99, "isVeg": true, "tags": ["maggi", "veg maggi", "masala maggi"] },
+        { "menuItemId": "fd-r1-3", "name": "Cheese Maggi", "price": 129, "isVeg": true, "tags": ["cheese maggi", "maggi"] },
+        { "menuItemId": "fd-r1-4", "name": "Bread Omelette", "price": 89, "isVeg": false, "tags": ["bread omelette", "omelette", "egg sandwich"] }
+      ]
+    },
+    {
+      "id": "fd-r2", "name": "Sangam Rolls & Chinese", "area": "Jhalwa Chauraha", "etaMinutes": 34, "deliveryFee": 25, "open": true,
+      "menu": [
+        { "menuItemId": "fd-r2-1", "name": "Egg Roll", "price": 99, "isVeg": false, "tags": ["egg roll", "roll"] },
+        { "menuItemId": "fd-r2-2", "name": "Egg Hakka Noodles", "price": 149, "isVeg": false, "tags": ["egg noodles", "noodles", "hakka noodles"] },
+        { "menuItemId": "fd-r2-3", "name": "Veg Hakka Noodles", "price": 129, "isVeg": true, "tags": ["veg noodles", "noodles", "hakka noodles"] },
+        { "menuItemId": "fd-r2-4", "name": "Paneer Roll", "price": 129, "isVeg": true, "tags": ["paneer roll", "roll"] },
+        { "menuItemId": "fd-r2-5", "name": "Chicken Roll", "price": 149, "isVeg": false, "tags": ["chicken roll", "roll"] }
+      ]
+    },
+    {
+      "id": "fd-r3", "name": "Midnight Dhaba", "area": "Bamrauli", "etaMinutes": 52, "deliveryFee": 45, "open": true,
+      "menu": [
+        { "menuItemId": "fd-r3-1", "name": "Egg Maggi", "price": 119, "isVeg": false, "tags": ["egg maggi", "maggi", "egg noodles"] },
+        { "menuItemId": "fd-r3-2", "name": "Dal Makhani + 2 Roti", "price": 159, "isVeg": true, "tags": ["dal", "dal makhani", "roti"] },
+        { "menuItemId": "fd-r3-3", "name": "Egg Curry + Rice", "price": 169, "isVeg": false, "tags": ["egg curry", "egg rice"] }
+      ]
+    },
+    {
+      "id": "fd-r4", "name": "Campus Sandwich Co.", "area": "Devghat", "etaMinutes": 31, "deliveryFee": 30, "open": true,
+      "menu": [
+        { "menuItemId": "fd-r4-1", "name": "Veg Grilled Sandwich", "price": 109, "isVeg": true, "tags": ["sandwich", "veg sandwich", "grilled sandwich"] },
+        { "menuItemId": "fd-r4-2", "name": "Paneer Bhurji Sandwich", "price": 139, "isVeg": true, "tags": ["paneer sandwich", "paneer bhurji", "sandwich"] },
+        { "menuItemId": "fd-r4-3", "name": "Egg Bhurji Sandwich", "price": 119, "isVeg": false, "tags": ["egg sandwich", "egg bhurji", "bread omelette"] },
+        { "menuItemId": "fd-r4-4", "name": "Masala Poha", "price": 79, "isVeg": true, "tags": ["poha"] }
+      ]
+    },
+    {
+      "id": "fd-r5", "name": "Prayag Biryani House", "area": "Jhalwa", "etaMinutes": 40, "deliveryFee": 35, "open": true,
+      "menu": [
+        { "menuItemId": "fd-r5-1", "name": "Egg Biryani", "price": 179, "isVeg": false, "tags": ["egg biryani", "biryani"] },
+        { "menuItemId": "fd-r5-2", "name": "Veg Biryani", "price": 159, "isVeg": true, "tags": ["veg biryani", "biryani"] },
+        { "menuItemId": "fd-r5-3", "name": "Chicken Biryani", "price": 219, "isVeg": false, "tags": ["chicken biryani", "biryani"] },
+        { "menuItemId": "fd-r5-4", "name": "Aloo Paratha + Curd", "price": 99, "isVeg": true, "tags": ["paratha", "aloo paratha"] }
+      ]
+    }
+  ]
+}

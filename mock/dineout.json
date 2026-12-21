@@ -1,0 +1,53 @@
+{
+  "_note": "MOCK DATA. Fictional dine-in restaurants in Prayagraj. Menus, prices, discount % and slots are illustrative. In live mode only restaurant search/slots may come from Swiggy Dineout MCP; menus and discounts always come from this file.",
+  "gstPct": 5,
+  "restaurants": [
+    {
+      "id": "do-r1", "name": "The Courtyard Kitchen", "area": "Civil Lines", "distanceKm": 9.2, "cuisine": "North Indian, Mughlai", "discountPct": 20,
+      "slots": ["8:30 PM", "9:30 PM", "10:00 PM"],
+      "menu": [
+        { "name": "Paneer Tikka", "price": 239, "category": "starter", "isVeg": true },
+        { "name": "Hara Bhara Kebab", "price": 199, "category": "starter", "isVeg": true },
+        { "name": "Chicken Tikka", "price": 289, "category": "starter", "isVeg": false },
+        { "name": "Dal Makhani", "price": 219, "category": "main", "isVeg": true },
+        { "name": "Kadhai Paneer", "price": 249, "category": "main", "isVeg": true },
+        { "name": "Butter Chicken", "price": 299, "category": "main", "isVeg": false },
+        { "name": "Chicken Curry", "price": 279, "category": "main", "isVeg": false },
+        { "name": "Butter Naan", "price": 55, "category": "bread_rice", "isVeg": true },
+        { "name": "Jeera Rice", "price": 129, "category": "bread_rice", "isVeg": true },
+        { "name": "Gulab Jamun (2 pc)", "price": 99, "category": "dessert", "isVeg": true }
+      ]
+    },
+    {
+      "id": "do-r2", "name": "Sangam Rooftop Cafe", "area": "Jhalwa", "distanceKm": 1.4, "cuisine": "Cafe, Chinese, Continental", "discountPct": 25,
+      "slots": ["9:00 PM", "9:45 PM"],
+      "menu": [
+        { "name": "Honey Chilli Potato", "price": 179, "category": "starter", "isVeg": true },
+        { "name": "Veg Manchurian Dry", "price": 189, "category": "starter", "isVeg": true },
+        { "name": "Chilli Chicken Dry", "price": 259, "category": "starter", "isVeg": false },
+        { "name": "Veg Hakka Noodles", "price": 189, "category": "main", "isVeg": true },
+        { "name": "Paneer Chilli Gravy", "price": 229, "category": "main", "isVeg": true },
+        { "name": "Chicken Fried Rice", "price": 249, "category": "main", "isVeg": false },
+        { "name": "Chicken Hakka Noodles", "price": 239, "category": "main", "isVeg": false },
+        { "name": "Steamed Rice", "price": 99, "category": "bread_rice", "isVeg": true },
+        { "name": "Garlic Bread", "price": 119, "category": "bread_rice", "isVeg": true },
+        { "name": "Brownie with Ice Cream", "price": 169, "category": "dessert", "isVeg": true }
+      ]
+    },
+    {
+      "id": "do-r3", "name": "Tandoor Junction", "area": "Bamrauli", "distanceKm": 4.8, "cuisine": "North Indian, Tandoor", "discountPct": 15,
+      "slots": ["8:45 PM", "9:15 PM", "10:15 PM"],
+      "menu": [
+        { "name": "Tandoori Aloo", "price": 179, "category": "starter", "isVeg": true },
+        { "name": "Chicken Seekh Kebab", "price": 269, "category": "starter", "isVeg": false },
+        { "name": "Mix Veg", "price": 189, "category": "main", "isVeg": true },
+        { "name": "Paneer Butter Masala", "price": 239, "category": "main", "isVeg": true },
+        { "name": "Egg Curry", "price": 199, "category": "main", "isVeg": false },
+        { "name": "Chicken Do Pyaza", "price": 289, "category": "main", "isVeg": false },
+        { "name": "Tandoori Roti (2 pc)", "price": 50, "category": "bread_rice", "isVeg": true },
+        { "name": "Lachha Paratha", "price": 59, "category": "bread_rice", "isVeg": true },
+        { "name": "Kulfi", "price": 89, "category": "dessert", "isVeg": true }
+      ]
+    }
+  ]
+}
