@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "callback-proxy": "node scripts/callback-proxy.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
