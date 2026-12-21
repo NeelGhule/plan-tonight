@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Hostel desk with a Maggi packet, two eggs and a loaf of bread">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3f52"/>
+      <stop offset="1" stop-color="#2a2d3b"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98552"/>
+      <stop offset="1" stop-color="#8e6037"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#wall)"/>
+  <rect width="640" height="400" fill="url(#lamp)"/>
+  <rect y="250" width="640" height="150" fill="url(#desk)"/>
+  <rect y="250" width="640" height="6" fill="#d39c66"/>
+  <!-- bread loaf -->
+  <g transform="translate(390 150)">
+    <rect x="0" y="40" width="190" height="95" rx="18" fill="#f3d9a4"/>
+    <path d="M0 70 Q0 20 45 20 Q60 0 95 10 Q130 0 150 20 Q190 20 190 70 Z" fill="#d9a35a"/>
+    <rect x="0" y="40" width="190" height="95" rx="18" fill="none" stroke="#b07a3c" stroke-width="3"/>
+    <rect x="20" y="95" width="150" height="24" rx="6" fill="#ffffff" opacity="0.85"/>
+    <text x="95" y="112" font-family="Arial" font-size="14" font-weight="700" text-anchor="middle" fill="#8e6037">WHITE BREAD</text>
+  </g>
+  <!-- maggi packet -->
+  <g transform="translate(70 150) rotate(-6)">
+    <rect x="0" y="0" width="170" height="120" rx="8" fill="#ffd400"/>
+    <rect x="0" y="0" width="170" height="120" rx="8" fill="none" stroke="#e3b900" stroke-width="3"/>
+    <rect x="12" y="14" width="146" height="40" rx="6" fill="#e1261c"/>
+    <text x="85" y="44" font-family="Arial Black, Arial" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">MAGGI</text>
+    <text x="85" y="78" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle" fill="#7a3b00">2-MINUTE NOODLES</text>
+    <text x="85" y="100" font-family="Arial" font-size="12" text-anchor="middle" fill="#7a3b00">Masala</text>
+  </g>
+  <!-- eggs -->
+  <g>
+    <ellipse cx="290" cy="262" rx="34" ry="12" fill="#000" opacity="0.18"/>
+    <ellipse cx="275" cy="232" rx="27" ry="34" fill="#fbf4e6"/>
+    <ellipse cx="322" cy="238" rx="25" ry="31" fill="#f4e7cf"/>
+    <ellipse cx="268" cy="220" rx="7" ry="10" fill="#fff" opacity="0.8"/>
+  </g>
+  <!-- mug -->
+  <g transform="translate(540 60)">
+    <rect x="0" y="0" width="56" height="64" rx="8" fill="#5a7bd8"/>
+    <path d="M56 14 q22 0 22 18 q0 18 -22 18" fill="none" stroke="#5a7bd8" stroke-width="8"/>
+  </g>
+</svg>
