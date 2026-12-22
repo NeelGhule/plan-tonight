@@ -127,7 +127,13 @@ export async function plan(input: PlanInput, owned: Ingredient[]): Promise<PlanR
       if (source === "mock") groceriesSource = "mock";
       const pick = pickPack(products, m.quantity, m.name);
       need.push({ need: m, product: pick?.pack ?? null, qty: pick?.qty ?? 0 });
-      if (!pick) notes.push(`Couldn't find "${m.name}" on Instamart.`);
+      if (!pick) {
+        notes.push(
+          products.length > 0
+            ? `"${m.name}" is out of stock on Instamart near you right now.`
+            : `Couldn't find "${m.name}" on Instamart.`,
+        );
+      }
     }
     cook = buildCookOption({
       recipe,

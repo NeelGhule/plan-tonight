@@ -87,7 +87,7 @@ function CookCard({ cook, input, onBuild }: { cook: CookOption; input: PlanInput
                   <span className="tabular-nums">{rupee(n.product.price * n.qty)}</span>
                 </>
               ) : (
-                <span className="text-amber-700">{n.need.name}: not found on Instamart</span>
+                <span className="text-amber-700">{n.need.name}: out of stock or not on Instamart right now</span>
               )}
             </li>
           ))}
