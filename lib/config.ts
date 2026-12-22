@@ -10,6 +10,8 @@ export const config = {
   anthropicModel: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
   openaiKey: process.env.OPENAI_API_KEY ?? "",
   openaiModel: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+  // Any OpenAI-compatible API: OpenAI (default), Google Gemini, Groq, OpenRouter.
+  openaiBaseUrl: (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, ""),
   appUrl: process.env.APP_URL ?? "http://localhost:3000",
   swiggyRedirectUri: process.env.SWIGGY_REDIRECT_URI ?? "",
   swiggyBase: process.env.SWIGGY_MCP_BASE ?? "https://mcp.swiggy.com",

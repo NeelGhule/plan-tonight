@@ -13,7 +13,7 @@ export async function callLLM(args: { system: string; prompt: string; image?: Ll
     if (args.image) {
       content.unshift({ type: "image_url", image_url: { url: `data:${args.image.mediaType};base64,${args.image.base64}` } });
     }
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    const res = await fetch(`${config.openaiBaseUrl}/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${config.openaiKey}` },
       body: JSON.stringify({
@@ -26,7 +26,7 @@ export async function callLLM(args: { system: string; prompt: string; image?: Ll
         ],
       }),
     });
-    if (!res.ok) throw new Error(`OpenAI error ${res.status}`);
+    if (!res.ok) throw new Error(`LLM error ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const json = await res.json();
     return json.choices?.[0]?.message?.content ?? "";
   }
