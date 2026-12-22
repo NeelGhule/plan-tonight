@@ -275,7 +275,7 @@ export default function ComparePage() {
         <StepDots step={3} />
         <div className="rise flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Tonight&apos;s options</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">Tonight&apos;s options</h1>
             <p className="mt-1 text-sm text-muted">
               Budget {rupee(input.budget)}
               {friends ? ` per head · ${input.headcount} people (${input.vegCount} veg, ${input.nonVegCount} non-veg)` : " · just me"}
@@ -293,12 +293,12 @@ export default function ComparePage() {
         {plan && (
           <>
             {save && save.saves > 0 && (
-              <div className="rise mb-3 rounded-2xl bg-ink px-4 py-3 text-white">
-                <p className="text-base font-semibold">
-                  {save.cheapest.label} saves you <span className="text-brand">{rupee(save.saves)}</span>
+              <div className="rise mb-3 rounded-2xl bg-gradient-to-r from-brand to-[#ff9d45] px-4 py-3 text-white shadow-[0_8px_20px_-8px_rgba(252,128,25,0.9)]">
+                <p className="text-base font-bold">
+                  {save.cheapest.label} saves you <span className="rounded-md bg-white px-1.5 font-extrabold text-brand">{rupee(save.saves)}</span>
                   {friends ? " per head" : ""} tonight.
                 </p>
-                <p className="text-xs text-white/60">Compared with {save.next.label.toLowerCase()}, the next cheapest option.</p>
+                <p className="text-xs text-white/85">Compared with {save.next.label.toLowerCase()}, the next cheapest option.</p>
               </div>
             )}
             <div className="grid gap-3 lg:grid-cols-3">

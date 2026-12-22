@@ -22,7 +22,7 @@ export default function CartPage() {
       <StepDots step={4} />
       <div className="rise text-center">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-3xl text-white shadow-lg shadow-brand/30">✓</div>
-        <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight">Your cart is ready in your Swiggy app.</h1>
+        <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight">Your cart is ready in your Swiggy app.</h1>
         <p className="mt-2 text-sm text-muted">Open Swiggy → {app} → Cart to review and check out. We never place orders for you.</p>
       </div>
 

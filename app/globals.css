@@ -8,13 +8,24 @@
   --color-ink: #1c1c1e;
   --color-muted: #6b6b73;
   --color-line: #ececef;
-  --color-page: #f7f7f8;
+  --color-page: #f6f6f7;
+  --color-brand-glow: #ffe6d1;
 }
 
 html,
 body {
   background: var(--color-page);
   color: var(--color-ink);
+}
+
+/* Soft orange wash under the header, fading into the page */
+body {
+  background-image: linear-gradient(180deg, var(--color-brand-glow) 0, #fff4ea 140px, var(--color-page) 420px);
+  background-repeat: no-repeat;
+}
+
+h1 {
+  letter-spacing: -0.025em;
 }
 
 body {

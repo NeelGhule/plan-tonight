@@ -51,7 +51,7 @@ function Segmented<T extends string>({ value, options, onChange, label }: { valu
           role="radio"
           aria-checked={value === o.key}
           onClick={() => onChange(o.key)}
-          className={`h-9 rounded-lg text-sm font-medium transition ${value === o.key ? "bg-white text-ink shadow-sm" : "text-muted"}`}
+          className={`h-9 rounded-lg text-sm font-medium transition ${value === o.key ? "bg-white font-semibold text-brand-dark shadow-sm" : "text-muted"}`}
         >
           {o.label}
         </button>
@@ -197,7 +197,7 @@ function Home() {
       <StepDots step={1} />
       <div className="rise mb-4 flex items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">What&apos;s the plan tonight?</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">What&apos;s the plan tonight?</h1>
           <p className="mt-1 text-sm text-muted">Cook it, order in, or go out. See the real cost side by side.</p>
         </div>
       </div>
@@ -205,13 +205,13 @@ function Home() {
       <button
         type="button"
         onClick={tryDemo}
-        className="rise rise-1 mb-4 flex w-full items-center justify-between rounded-2xl border border-dashed border-brand bg-brand-soft px-4 py-3 text-left"
+        className="rise rise-1 mb-4 flex w-full items-center justify-between rounded-2xl bg-gradient-to-r from-brand to-[#ff9d45] px-4 py-3.5 text-left text-white shadow-[0_8px_20px_-8px_rgba(252,128,25,0.9)] transition active:scale-[0.99]"
       >
         <span>
-          <span className="block text-sm font-semibold text-brand-dark">▶ Try the demo</span>
-          <span className="block text-xs text-muted">9 pm, hostel, ₹150 left: Maggi, 2 eggs, bread</span>
+          <span className="block text-[15px] font-extrabold">▶ Try the demo</span>
+          <span className="block text-xs text-white/85">9 pm, hostel, ₹150 left: Maggi, 2 eggs, bread</span>
         </span>
-        <span className="text-brand">→</span>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-brand">→</span>
       </button>
 
       {notice && <div className="mb-3 rounded-xl bg-green-50 p-3 text-sm text-green-800">{notice}</div>}

@@ -24,7 +24,7 @@ export default function IngredientsPage() {
   return (
     <div className="mx-auto max-w-md">
       <StepDots step={2} />
-      <h1 className="rise text-2xl font-bold tracking-tight">Is this what you have?</h1>
+      <h1 className="rise text-2xl font-extrabold tracking-tight">Is this what you have?</h1>
       <p className="rise mt-1 text-sm text-muted">Remove anything we got wrong and add what we missed. Your list decides what you need to buy.</p>
 
       <Card className="rise rise-1 mt-4">

@@ -5,7 +5,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 export const rupee = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(28,28,30,0.04),0_4px_16px_rgba(28,28,30,0.06)] ${className}`}>{children}</div>;
 }
 
 export function Button({
@@ -16,7 +16,7 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "ghost"; loading?: boolean }) {
   const styles = {
-    primary: "bg-brand text-white hover:bg-brand-dark disabled:bg-brand/50",
+    primary: "bg-brand text-white shadow-[0_6px_16px_-6px_rgba(252,128,25,0.8)] hover:bg-brand-dark disabled:bg-brand/50 disabled:shadow-none",
     secondary: "border border-brand text-brand bg-white hover:bg-brand-soft disabled:opacity-50",
     ghost: "text-muted hover:text-ink",
   }[variant];
@@ -24,7 +24,7 @@ export function Button({
     <button
       {...props}
       disabled={props.disabled || loading}
-      className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition active:scale-[0.98] ${styles} ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition active:scale-[0.98] ${styles} ${className}`}
     >
       {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
       {children}

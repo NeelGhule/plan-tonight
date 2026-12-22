@@ -158,7 +158,7 @@ export default function GoOutPage() {
     <div>
       <div className="rise flex items-end justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Go out tonight</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">Go out tonight</h1>
           <p className="mt-1 text-sm text-muted">We built a sensible group order at 3 places and split it fairly.</p>
         </div>
         <button onClick={() => router.push("/compare")} className="text-sm font-semibold text-brand">Back</button>
