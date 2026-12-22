@@ -76,6 +76,7 @@ function dropClient(server: ServerKey) {
 }
 
 export function resetClients() {
+  rl.__swiggyRateLimitedUntil = 0; // a new login (e.g. another account) shouldn't inherit the old pause
   for (const c of Object.values(cache.clients)) c?.close().catch(() => {});
   cache.clients = {};
   cache.tools = {};
