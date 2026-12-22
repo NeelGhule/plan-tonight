@@ -54,6 +54,27 @@ async function connect(server: ServerKey): Promise<Client> {
   }
 }
 
+/**
+ * Swiggy answers HTTP 429 when we've sent too many requests in a short time. After a 429,
+ * stop calling Swiggy for a while (each plan makes ~8 calls, which would keep the limit going).
+ */
+const RATE_LIMIT_PAUSE_MS = 2 * 60 * 1000;
+const rl = globalThis as unknown as { __swiggyRateLimitedUntil?: number };
+export class RateLimitedError extends Error {
+  constructor() {
+    super("Swiggy is limiting requests right now (too many in a short time). Wait a couple of minutes, then try again.");
+    this.name = "RateLimitedError";
+  }
+}
+export const isRateLimited = () => (rl.__swiggyRateLimitedUntil ?? 0) > Date.now();
+const is429 = (e: unknown) => (e as { code?: number })?.code === 429 || /\b429\b|Too Many Requests/i.test((e as Error)?.message ?? "");
+
+/** Drop one server's cached connection so the next call reconnects with a fresh session. */
+function dropClient(server: ServerKey) {
+  cache.clients[server]?.close().catch(() => {});
+  delete cache.clients[server];
+}
+
 export function resetClients() {
   for (const c of Object.values(cache.clients)) c?.close().catch(() => {});
   cache.clients = {};
@@ -82,12 +103,45 @@ export function readEnvelope(result: { structuredContent?: unknown; content?: un
 /** The ONLY way the app calls a Swiggy MCP tool. */
 export async function callTool<T = unknown>(server: ServerKey, tool: string, args: Record<string, unknown> = {}): Promise<T> {
   assertToolAllowed(server, tool); // before connecting: blocked tools never hit the network
-  const client = await connect(server);
+  if (isRateLimited()) throw new RateLimitedError();
+  let client: Client;
+  try {
+    client = await connect(server);
+  } catch (e) {
+    if (is429(e)) {
+      rl.__swiggyRateLimitedUntil = Date.now() + RATE_LIMIT_PAUSE_MS;
+      throw new RateLimitedError();
+    }
+    throw e;
+  }
   const info = cache.tools[server]?.find((t) => t.name === tool);
   if (!info) throw new Error(`Swiggy MCP ${server} has no tool "${tool}"`);
   assertToolAllowed(server, tool, info.description); // re-check with the live description
   const t0 = Date.now();
-  const result = await client.callTool({ name: tool, arguments: args });
+  let result;
+  try {
+    result = await client.callTool({ name: tool, arguments: args });
+  } catch (e) {
+    if (is429(e)) {
+      rl.__swiggyRateLimitedUntil = Date.now() + RATE_LIMIT_PAUSE_MS;
+      console.warn(`[mcp] ${server}/${tool}: Swiggy returned 429 (rate limited); pausing Swiggy calls for 2 minutes`);
+      throw new RateLimitedError();
+    }
+    // A transport/session failure (e.g. Swiggy expired our MCP session, or the dev server reloaded):
+    // reconnect once with a fresh session and retry. Tool-level errors are handled by readEnvelope, not here.
+    console.warn(`[mcp] ${server}/${tool} failed (${(e as Error).message || "no message"}), reconnecting and retrying once`);
+    dropClient(server);
+    try {
+      const fresh = await connect(server);
+      result = await fresh.callTool({ name: tool, arguments: args });
+    } catch (e2) {
+      if (is429(e2)) {
+        rl.__swiggyRateLimitedUntil = Date.now() + RATE_LIMIT_PAUSE_MS;
+        throw new RateLimitedError();
+      }
+      throw e2;
+    }
+  }
   console.log(`[mcp] ${server}/${tool} ${Date.now() - t0}ms`);
   return readEnvelope(result as never) as T;
 }

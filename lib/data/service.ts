@@ -5,6 +5,7 @@ import * as dineoutLive from "../mcp/dineout";
 import * as foodLive from "../mcp/food";
 import type { LiveDish } from "../mcp/food";
 import * as imLive from "../mcp/instamart";
+import { isRateLimited } from "../mcp/client";
 import { buildCookOption } from "../pricing/cookCost";
 import { bestValueIndex, estimateGroup } from "../pricing/groupEstimate";
 import { estimateOrderBill } from "../pricing/orderCost";
@@ -159,6 +160,9 @@ export async function plan(input: PlanInput, owned: Ingredient[]): Promise<PlanR
         true,
       );
 
+  if (!config.useMock && isRateLimited()) {
+    notes.unshift("Swiggy is limiting requests right now (too many in a short time), so these are sample prices. Wait a couple of minutes, then plan again for live prices.");
+  }
   return { cook, order, goOut, notes };
 }
 
@@ -172,7 +176,11 @@ export async function buildInstamartCart(items: { productId: string; spinId: str
     },
     () => mock.mockInstamartCart(items.map((i) => ({ productId: i.productId, quantity: i.quantity }))),
   );
-  if (!config.useMock && value.source === "mock") value.warnings.push("Couldn't reach Swiggy just now, so this is a demo cart.");
+  if (!config.useMock && value.source === "mock") value.warnings.push(
+      isRateLimited()
+        ? "Swiggy is limiting requests right now (too many in a short time), so this is a demo cart. Wait a couple of minutes, then plan again and rebuild."
+        : "Couldn't reach Swiggy just now, so this is a demo cart.",
+    );
   return value;
 }
 
@@ -185,6 +193,10 @@ export async function buildFoodCart(args: { restaurantId: string; restaurantName
     },
     () => mock.mockFoodCart(args),
   );
-  if (!config.useMock && value.source === "mock") value.warnings.push("Couldn't reach Swiggy just now, so this is a demo cart.");
+  if (!config.useMock && value.source === "mock") value.warnings.push(
+      isRateLimited()
+        ? "Swiggy is limiting requests right now (too many in a short time), so this is a demo cart. Wait a couple of minutes, then plan again and rebuild."
+        : "Couldn't reach Swiggy just now, so this is a demo cart.",
+    );
   return value;
 }
