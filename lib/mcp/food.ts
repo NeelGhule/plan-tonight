@@ -1,7 +1,7 @@
 import "server-only";
 import type { CartView } from "../types";
 import { getAddress } from "./address";
-import { callTool, toolSchema } from "./client";
+import { callTool } from "./client";
 
 export interface LiveDish {
   menuItemId: string;
@@ -69,8 +69,8 @@ export async function searchDishes(query: string, vegOnly: boolean): Promise<Liv
 }
 
 interface FoodCart {
-  restaurant?: { name?: string };
-  items?: { name: string; quantity: number; total?: number; final_price?: number; subtotal?: number }[];
+  restaurant?: { id?: string | number; name?: string };
+  items?: { menu_item_id?: string | number; name: string; quantity: number; total?: number; final_price?: number; subtotal?: number }[];
   pricing?: { item_total?: number; delivery_charge?: number; taxes_and_charges?: number; to_pay?: number; [k: string]: unknown };
 }
 
@@ -80,16 +80,27 @@ interface FoodCart {
  */
 export async function buildCart(args: { restaurantId: string; restaurantName: string; menuItemId: string; quantity: number }): Promise<CartView> {
   const addr = await getAddress();
-  // cartItems' nested schema isn't documented publicly; log the live schema for TESTING_NOTES.
-  console.log("[mcp] update_food_cart schema:", JSON.stringify(toolSchema("food", "update_food_cart"))?.slice(0, 1500));
-  await callTool("food", "update_food_cart", {
-    restaurantId: args.restaurantId,
-    restaurantName: args.restaurantName,
-    addressId: addr.id,
-    cartItems: [{ menu_item_id: args.menuItemId, quantity: args.quantity }],
-  });
-  const raw = await callTool<FoodCart & { data?: FoodCart }>("food", "get_food_cart", { addressId: addr.id });
-  const cart: FoodCart = raw.data ?? raw; // docs show data.data nesting
+  const read = async () => {
+    const raw = await callTool<FoodCart & { data?: FoodCart }>("food", "get_food_cart", { addressId: addr.id });
+    return raw.data ?? raw; // docs show data.data nesting
+  };
+  // Live testing showed update_food_cart ADDS to an item's quantity (1 → 2 → 3 on repeated taps).
+  // So read the cart first and only add if this dish isn't already in it from this restaurant.
+  const before = await read().catch(() => null);
+  const sameRestaurant = before && String(before.restaurant?.id ?? "") === String(args.restaurantId);
+  const already = sameRestaurant ? before.items?.find((i) => String(i.menu_item_id ?? "") === String(args.menuItemId)) : undefined;
+  const warnings: string[] = [];
+  if (already) {
+    warnings.push(`This dish was already in your Swiggy cart (× ${already.quantity}), so we didn't add it again. Change the quantity in the Swiggy app.`);
+  } else {
+    await callTool("food", "update_food_cart", {
+      restaurantId: args.restaurantId,
+      restaurantName: args.restaurantName,
+      addressId: addr.id,
+      cartItems: [{ menu_item_id: args.menuItemId, quantity: args.quantity }],
+    });
+  }
+  const cart: FoodCart = await read();
   const p = cart.pricing ?? {};
   const bill: { label: string; value: string }[] = [];
   const rupee = (n: unknown) => `₹${Math.round(Number(n))}`;
@@ -104,6 +115,6 @@ export async function buildCart(args: { restaurantId: string; restaurantName: st
     bill,
     total: p.to_pay !== undefined ? Number(p.to_pay) : null,
     source: "live",
-    warnings: [],
+    warnings,
   };
 }
