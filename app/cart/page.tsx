@@ -24,6 +24,9 @@ export default function CartPage() {
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-3xl text-white shadow-lg shadow-brand/30">✓</div>
         <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight">Your cart is ready in your Swiggy app.</h1>
         <p className="mt-2 text-sm text-muted">Open Swiggy → {app} → Cart to review and check out. We never place orders for you.</p>
+        {cart.source === "live" && (
+          <p className="mt-2 text-xs text-muted">Already have Swiggy open? Close and reopen it, or pull down to refresh, to see the new cart.</p>
+        )}
       </div>
 
       <Card className="rise rise-1 mt-5">
