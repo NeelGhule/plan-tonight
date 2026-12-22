@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:33:47.447Z",
+  "generatedAt": "2026-12-22T15:02:42.375Z",
   "food": [
     {
       "name": "get_addresses",
@@ -1445,7 +1445,7 @@
           "longitude"
         ]
       },
-      "allowedByApp": false
+      "allowedByApp": true
     },
     {
       "name": "get_restaurant_details",
@@ -1472,7 +1472,7 @@
           "longitude"
         ]
       },
-      "allowedByApp": false
+      "allowedByApp": true
     },
     {
       "name": "render_restaurants_dineout",
@@ -1573,7 +1573,7 @@
           "longitude"
         ]
       },
-      "allowedByApp": false
+      "allowedByApp": true
     },
     {
       "name": "book_table",

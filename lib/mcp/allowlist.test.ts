@@ -36,6 +36,17 @@ describe("Swiggy MCP allowlist", () => {
     expect(() => assertToolAllowed("food", "update_food_cart", "Places the order immediately.")).toThrow(BlockedToolError);
     expect(() => assertToolAllowed("dineout", "get_available_slots", "Reserves a table for the user.")).toThrow(BlockedToolError);
     expect(() => assertToolAllowed("instamart", "update_cart", "Checks out the cart and pays.")).toThrow(BlockedToolError);
+    expect(() => assertToolAllowed("dineout", "search_restaurants_dineout", "Swiggy Dineout (Reservations): Search restaurants and book a table.")).toThrow(BlockedToolError);
+    expect(() => assertToolAllowed("instamart", "get_cart", "Swiggy Instamart (Grocery): Places the order.")).toThrow(BlockedToolError);
+  });
+
+  it("allows Swiggy's real read-only Dineout tools that only mention booking", () => {
+    const real = {
+      search_restaurants_dineout: "Swiggy Dineout (Reservations): find restaurants to BOOK A TABLE at. Use when the user wants to go out and eat.",
+      get_restaurant_details: "Swiggy Dineout (Reservations): Get details about a specific restaurant for TABLE BOOKING. NOT for food delivery.",
+      get_available_slots: "Swiggy Dineout (Reservations): Check available time slots for TABLE BOOKING at a restaurant. NOT for food delivery.",
+    };
+    for (const [tool, desc] of Object.entries(real)) expect(isToolAllowed("dineout", tool, desc)).toBe(true);
   });
 
   it("allows read/search, address and cart add/update/get tools", () => {

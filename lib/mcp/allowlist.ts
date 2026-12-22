@@ -13,8 +13,18 @@ export const ALLOWED_TOOLS: Record<ServerKey, readonly string[]> = {
 /** Names that must never be callable, even if someone adds them to the allowlist. */
 const BLOCKED_NAME = /(place|confirm|checkout|check_out|pay|book|reserv|order|create_cart|coupon|flush|clear|delete|create_address)/i;
 
-/** The first sentence of a tool description says what it does. Block action verbs. */
-const BLOCKED_DESCRIPTION = /\b(place[sd]?|placing|confirm(s|ed|ing)?|check\s?out|checks out|pay(s|ing)?|book(s|ed|ing)?|reserv(e|es|ed|ing|ation))\b/i;
+/**
+ * The first sentence of a tool description says what the tool does. Block it if
+ * that action is placing, confirming, checking out, paying, booking or reserving:
+ * either the sentence starts with that verb ("Places the order…") or chains it
+ * ("Search restaurants and book a table"). Read-only tools that merely mention
+ * booking ("find restaurants to BOOK A TABLE at") stay allowed. The tool NAME
+ * check above is the primary guard and is unchanged.
+ */
+const ACTION = String.raw`(places?|placing|confirms?|confirming|check(s|ing)?\s?out|pays?|paying|books?|booking|reserves?|reserving|makes? an? (booking|reservation|payment))`;
+const BLOCKED_DESCRIPTION = new RegExp(String.raw`^${ACTION}\b|\b(and|then|also|to also) ${ACTION}\b`, "i");
+/** Strip a category prefix such as "Swiggy Dineout (Reservations): ". */
+const stripPrefix = (s: string) => s.replace(/^[^:]{0,60}\([^)]{0,40}\):\s*/, "");
 
 export class BlockedToolError extends Error {
   constructor(server: string, tool: string, why: string) {
@@ -31,7 +41,7 @@ export function firstSentence(description: string | undefined): string {
 export function assertToolAllowed(server: ServerKey, tool: string, description?: string): void {
   if (BLOCKED_NAME.test(tool)) throw new BlockedToolError(server, tool, "name looks like an order/payment/booking action");
   if (!ALLOWED_TOOLS[server]?.includes(tool)) throw new BlockedToolError(server, tool, "not on the allowlist");
-  if (description && BLOCKED_DESCRIPTION.test(firstSentence(description))) {
+  if (description && BLOCKED_DESCRIPTION.test(stripPrefix(firstSentence(description)).trim())) {
     throw new BlockedToolError(server, tool, "description says it places, confirms, pays, books or reserves");
   }
 }
